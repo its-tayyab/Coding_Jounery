@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --teal: #2bb69a;
+            --teal-dark: #239880;
+            --page: #e2f1ed;
+            --text: #334155;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--page);
+            color: var(--text);
+        }
+
+        .container {
+            min-height: 100vh;
+            padding: 100px 40px 108px;
+            background: #fff;
+        }
+
+        .navbar {
+            position: fixed;
+            z-index: 30;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 82px;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, .92);
+            border-bottom: 1px solid #e7f0ee;
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--teal);
+            font-size: 22px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-button,
+        .menu-button {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 50%;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform .2s, background .2s;
+        }
+
+        .profile-button {
+            background: var(--teal);
+            color: #fff;
+            box-shadow: 0 7px 16px rgba(43, 182, 154, .28);
+            font-size: 16px;
+        }
+
+        .profile-button:hover {
+            background: var(--teal-dark);
+            transform: translateY(-1px);
+        }
+
+        .menu-button {
+            background: #effaf7;
+            color: var(--teal);
+            font-size: 18px;
+        }
+
+        .menu-button:hover {
+            background: #dff6ef;
+        }
+
+        .menu-button[aria-expanded="true"] .fa-bars::before {
+            content: "\f00d";
+        }
+
+        .overlay {
+            position: fixed;
+            z-index: 39;
+            inset: 0;
+            visibility: hidden;
+            opacity: 0;
+            background: rgba(15, 23, 42, .35);
+            transition: opacity .25s, visibility .25s;
+        }
+
+        .drawer {
+            position: fixed;
+            z-index: 40;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: min(330px, 88vw);
+            padding: 28px 22px;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            box-shadow: -12px 0 35px rgba(15, 23, 42, .14);
+            transform: translateX(105%);
+            transition: transform .28s ease;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        body.menu-open .drawer {
+            transform: translateX(0);
+        }
+
+        body.menu-open .overlay {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .drawer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px 22px;
+            border-bottom: 1px solid #edf3f2;
+        }
+
+        .drawer-title {
+            color: var(--teal);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .close-button {
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 50%;
+            background: #effaf7;
+            color: var(--teal);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .drawer-links {
+            display: grid;
+            gap: 8px;
+            margin-top: 22px;
+            list-style: none;
+        }
+
+        .drawer-links a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 14px;
+            border-radius: 13px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .drawer-links a i {
+            width: 20px;
+            color: var(--teal);
+            text-align: center;
+        }
+
+        .drawer-links a:hover,
+        .drawer-links a.active {
+            background: #e7f8f3;
+            color: var(--teal);
+        }
+
+        .drawer-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: auto;
+            padding: 16px;
+            border-radius: 16px;
+            background: #effaf7;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--teal);
+            color: #fff;
+        }
+
+        .drawer-profile strong,
+        .drawer-profile small {
+            display: block;
+        }
+
+        .drawer-profile small {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .welcome {
+            max-width: 640px;
+            padding-top: 60px;
+        }
+
+        .badge {
+            display: inline-flex;
+            gap: 7px;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 20px;
+            background: #effaf7;
+            color: var(--teal);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .welcome h1 {
+            margin-top: 16px;
+            font-size: clamp(2.1rem, 5vw, 3.6rem);
+            line-height: 1.08;
+        }
+
+        .welcome p {
+            margin-top: 14px;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .footer {
+            position: fixed;
+            z-index: 20;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+            background: rgba(255, 255, 255, .92);
+            border-top: 1px solid #e7f0ee;
+            box-shadow: 0 -8px 24px rgba(15, 23, 42, .06);
+            backdrop-filter: blur(12px);
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(76px, 110px));
+            width: min(100%, 420px);
+            gap: 8px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            min-height: 54px;
+            padding: 8px 12px;
+            border-radius: 14px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .footer-links a i {
+            font-size: 17px;
+        }
+
+        .footer-links a:hover,
+        .footer-links a.active {
+            color: var(--teal);
+            background: #e7f8f3;
+        }
+
+        .logout-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 14px;
+            padding: 15px 16px;
+            border-radius: 13px;
+            background: #fff1f1;
+            color: #dc2626;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+
+        .logout-box i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .logout-box:hover {
+            background: #fee2e2;
+            transform: translateY(-1px);
+        }
+
+        .logout-box:focus-visible {
+            outline: 2px solid #dc2626;
+            outline-offset: 3px;
+        }
+
+        @media (max-width:520px) {
+            .navbar {
+                height: 72px;
+                padding: 0 18px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .container {
+                padding: 86px 22px 104px;
+            }
+
+            .profile-button,
+            .menu-button {
+                width: 40px;
+                height: 40px;
+            }
+
+            .header-actions {
+                gap: 8px;
+            }
+
+            .footer {
+                padding-right: 12px;
+                padding-left: 12px;
+            }
+
+            .footer-links {
+                gap: 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script src="alert.js"></script>
+
+ <h2>Tayyab</h2><span>
+            <p>@gmail.com</p>
+        </span>
+    <header class="navbar">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false"
+            aria-controls="sideMenu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+        <!-- <div class="header-actions">
+            <a class="profile-button" aria-label="Open profile"><p id="dp"></p></a>
+        </div> -->
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="sideMenu" aria-label="Site menu">
+        <div class="drawer-top"><span class="drawer-title">Explore</span><button class="close-button" id="closeButton"
+                type="button" aria-label="Close menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+        <ul class="drawer-links">
+            <li><a class="active" href="home.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+            <li><a href="../private/about.html"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> About Us</a></li>
+            <li><a href="../private/privacy.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Privacy Policy</a></li>
+            <li><a href="chats.html"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Chats</a></li>
+            <li><a href="leaderboard.html"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Leaderboard</a></li>
+            <li><a href="setting.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a></li>
+    </ul>
+        </ul>
+        <a class="drawer-profile"><span class="avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span><span><strong class="p-n"></strong><small class="p-e"></small></span></a>
+
+        <div class="logout-box" id="logoutBtn" role="button" tabindex="0" aria-label="Log out">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+            <span>Logout</span>
+        </div>
+    </aside>
+
+    <div class="container">
+        <main>
+            <section class="welcome"><span class="badge"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> Quiz Game</span>
+                <h1>Ready for your next challenge?</h1>
+                <p>Choose a quiz, test your knowledge, and climb the leaderboard.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <nav aria-label="Bottom navigation">
+            <ul class="footer-links">
+                <li><a class="active" href="home.html" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a></li>
+                <li><a href="chats.html"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i><span>Chats</span></a></li>
+                <li><a href="leaderboard.html"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span>Leaderboard</span></a></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <script>
+    (function () {
+        // const email = localStorage.getItem('email');
+        // if (!email) {
+        //     if (typeof showalert === 'function') showalert('Please log in first.');
+        //     window.location.replace('../Authorization/signup.html');
+        //     return;
+        // }
+
+        const body = document.body;
+        const menuButton = document.getElementById('menuButton');
+        const closeButton = document.getElementById('closeButton');
+        const overlay = document.getElementById('overlay');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        function closeMenu() {
+            body.classList.remove('menu-open');
+            if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
+        }
+        function openMenu() {
+            body.classList.add('menu-open');
+            if (menuButton) menuButton.setAttribute('aria-expanded', 'true');
+        }
+
+        if (menuButton) menuButton.addEventListener('click', () =>
+            body.classList.contains('menu-open') ? closeMenu() : openMenu()
+        );
+        if (closeButton) closeButton.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeMenu();
+            if (logoutBtn && (event.key === 'Enter' || event.key === ' ') && document.activeElement === logoutBtn) {
+                event.preventDefault(); logout();
+            }
+        });
+
+        const dp = document.getElementById('dp');
+        const userName = localStorage.getItem('name') || 'User';
+        const userEmail = localStorage.getItem('email') || '';
+        const nameElement = document.querySelector('.p-n');
+        const emailElement = document.querySelector('.p-e');
+
+        if (dp) dp.textContent = userName.charAt(0).toUpperCase();
+        if (nameElement) nameElement.textContent = userName.toUpperCase();
+        if (emailElement) emailElement.textContent = userEmail;
+
+        function logout() {
+            localStorage.removeItem('email');
+            localStorage.removeItem('key');
+            localStorage.removeItem('name');
+            window.location.replace('../Authorization/signup.html');
+        }
+        if (logoutBtn) logoutBtn.addEventListener('click', logout);
+    })();
+    </script>
+</body>
+
+</html>

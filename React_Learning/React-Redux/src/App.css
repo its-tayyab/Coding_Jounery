@@ -1,0 +1,328 @@
+.app-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 48px 20px 28px;
+}
+
+.counter-card {
+  width: min(100%, 460px);
+  overflow: hidden;
+  border: 1px solid rgba(32, 54, 43, 0.08);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: 0 28px 80px rgba(34, 52, 41, 0.12), 0 4px 12px rgba(34, 52, 41, 0.04);
+}
+
+.card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--green);
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #748078;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+
+.live-badge > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #75b887;
+  box-shadow: 0 0 0 3px #e9f4e9;
+}
+
+.counter-content {
+  padding: 34px 38px 32px;
+  text-align: center;
+}
+
+.eyebrow,
+.count-label,
+.step-picker legend {
+  color: #8a948c;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.65px;
+}
+
+.eyebrow {
+  margin: 0 0 11px;
+}
+
+.counter-content h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(36px, 8vw, 46px);
+  font-weight: 500;
+  letter-spacing: -2px;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.count-display {
+  display: flex;
+  min-height: 195px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 30px 0 22px;
+  border: 1px solid #e8eee8;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(232, 241, 229, 0.9), transparent 68%),
+    #f8faf6;
+}
+
+.count-label {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+.count-value {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 2px 14px 0;
+  color: var(--green);
+  font-size: clamp(76px, 18vw, 104px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: -7px;
+  line-height: 1.12;
+}
+
+.count-caption {
+  margin-top: 5px;
+  color: #8a948c;
+  font-size: 12px;
+}
+
+.counter-controls {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 12px;
+}
+
+.counter-button {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.counter-button:hover {
+  transform: translateY(-2px);
+}
+
+.counter-button:active {
+  transform: translateY(0);
+}
+
+.counter-button > span:first-child {
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.counter-button.secondary {
+  border: 1px solid #e6ebe5;
+  background: #fff;
+  color: var(--ink);
+}
+
+.counter-button.secondary:hover {
+  background: #f5f8f3;
+}
+
+.counter-button.primary {
+  background: var(--green);
+  box-shadow: 0 7px 16px rgba(54, 93, 66, 0.17);
+  color: white;
+}
+
+.counter-button.primary:hover {
+  background: var(--green-dark);
+  box-shadow: 0 9px 20px rgba(54, 93, 66, 0.22);
+}
+
+.button-text {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.settings-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+
+.step-picker {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+
+.step-picker legend {
+  margin-bottom: 9px;
+  padding: 0;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.step-options {
+  display: flex;
+  gap: 6px;
+}
+
+.step-option {
+  min-width: 38px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #e7ece6;
+  border-radius: 10px;
+  background: white;
+  color: #737e75;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.step-option:hover {
+  border-color: #b7c8b7;
+}
+
+.step-option.selected {
+  border-color: var(--green);
+  background: var(--green);
+  color: white;
+}
+
+.reset-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0 8px 10px;
+  border: 0;
+  background: transparent;
+  color: #737e75;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reset-button:hover:not(:disabled) {
+  color: var(--green-dark);
+}
+
+.reset-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.reset-button > span {
+  font-size: 16px;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 30px;
+  border-top: 1px solid var(--line);
+  color: #8a948c;
+  font-size: 11px;
+}
+
+.footer-sparkle {
+  color: #99ad8e;
+  font-size: 16px;
+}
+
+.page-note {
+  margin: 18px 0 0;
+  color: #8a948c;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .app-shell {
+    padding: 24px 16px;
+  }
+
+  .counter-card {
+    border-radius: 23px;
+  }
+
+  .card-topline {
+    padding: 20px 22px;
+  }
+
+  .counter-content {
+    padding: 30px 22px 26px;
+  }
+
+  .count-display {
+    min-height: 178px;
+    margin-top: 26px;
+  }
+
+  .card-footer {
+    padding: 15px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

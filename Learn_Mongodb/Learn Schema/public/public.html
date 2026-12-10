@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Request</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      gap: 10px;
+      font-family: sans-serif;
+    }
+
+    .btn-save {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-remove {
+      background-color: #f44336;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="btn-save" onclick="sendSave()">Save Data</button>
+  <button class="btn-remove" onclick="sendRemove()">Remove Data</button>
+
+  <script>
+    async function sendSave() {
+      try {
+        const response = await fetch('http://localhost:3000/S_data', { 
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name: "Tayyab",
+            salary: 40000,
+            p_language: "JavaScript",
+            isManager: true
+          })
+        });
+        const data = await response.json();
+        alert(data.message);
+      } catch (error) {
+        console.error('Error saving data:', error);
+      }
+    }
+
+    async function sendRemove() {
+      try {
+        const response = await fetch('http://localhost:3000/R_data', { 
+          method: 'DELETE' 
+        });
+        const data = await response.json();
+        alert(data.message);
+      } catch (error) {
+        console.error('Error removing data:', error);
+      }
+    }
+  </script>
+
+</body>
+</html>

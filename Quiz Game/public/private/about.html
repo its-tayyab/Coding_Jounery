@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Game - About Us</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --teal: #2bb69a;
+      --teal-dark: #239880;
+      --ink: #334155;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 20px;
+      display: grid;
+      place-items: center;
+      background: #e2f1ed;
+      color: var(--ink);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+      position: relative;
+      display: flex;
+      width: min(950px, 100%);
+      min-height: 550px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, .08);
+    }
+
+    .navbar {
+      position: absolute;
+      z-index: 2;
+      top: 25px;
+      right: 40px;
+      left: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--teal);
+      font-size: 22px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--teal);
+    }
+
+    .content {
+      width: 58%;
+      padding: 105px 48px 48px 60px;
+      align-self: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin-bottom: 16px;
+      font-size: clamp(1.9rem, 3vw, 2.45rem);
+      line-height: 1.12;
+    }
+
+    h2 {
+      margin-top: 22px;
+      font-size: 16px;
+    }
+
+    p {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 26px;
+      padding: 12px 22px;
+      border-radius: 25px;
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(43, 182, 154, .3);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+
+    .button:hover {
+      background: var(--teal-dark);
+      transform: translateY(-1px);
+    }
+
+    .art {
+      width: 42%;
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 84px 35px 35px;
+      background: linear-gradient(135deg, #a3e8d7 0%, #2bb69a 100%);
+      border-top-left-radius: 50% 100%;
+      border-bottom-left-radius: 50% 100%;
+    }
+
+    .graphic-card {
+      max-width: 290px;
+      padding: 38px 32px;
+      border: 1px solid rgba(255, 255, 255, .4);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .2);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .1);
+      color: #fff;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .graphic-card i {
+      margin-bottom: 15px;
+      font-size: 55px;
+    }
+
+    .graphic-card h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .graphic-card p {
+      color: #fff;
+      font-size: 12px;
+      opacity: .9;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        display: block;
+        padding: 12px;
+      }
+
+      .container {
+        display: block;
+        min-height: 0;
+      }
+
+      .navbar {
+        position: static;
+        padding: 22px 22px 0;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      .content {
+        width: 100%;
+        padding: 55px 26px 35px;
+      }
+
+      .art {
+        width: 100%;
+        min-height: 260px;
+        padding: 35px 26px;
+        border-radius: 50% 50% 0 0 / 16% 16% 0 0;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .navbar {
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        gap: 7px;
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="logo" href="home.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Workspace</a>
+      <ul class="nav-links">
+        <li><a href="about.html" aria-current="page">About Us</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="../Script/home.html">Home</a></li>
+      </ul>
+    </nav>
+    <section class="content">
+      <p class="eyebrow"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Quiz Game</p>
+      <h1>Learn, play, and level up.</h1>
+      <p>Quiz Game is a local-first trivia arena with progressive levels, offline-friendly mini-games, and Arena
+        Buddy—an AI teammate that can help you learn and make the most of your game progress.</p>
+      <h2>Built for players</h2>
+      <p>Choose from offline-friendly quiz topics, try the animal Memory Match game, and ask Arena Buddy for help when
+        you have an internet connection. Your profile and game progress stay on this device; they do not sync to other
+        devices.</p>
+      <h2>Made for offline play</h2>
+      <p>Built-in quiz questions and Memory Match are available offline after the app has been opened at least once.</p>
+      <a class="button" href="privacy.html">Read the Privacy Policy <i class="fa-solid fa-arrow-right"
+          aria-hidden="true"></i></a>
+    </section>
+    <aside class="art" aria-label="Quiz Game introduction">
+      <div class="graphic-card"><i class="fa-solid fa-trophy" aria-hidden="true"></i>
+        <h2>Play your way</h2>
+        <p>Build your knowledge, beat your best score, and enjoy the game wherever you are.</p>
+      </div>
+    </aside>
+  </main>
+</body>
+
+</html>

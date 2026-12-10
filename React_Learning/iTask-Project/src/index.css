@@ -1,0 +1,244 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #f4f2ff;
+  background: #0c0b12;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 0, rgb(91 55 170 / 18%), transparent 48%),
+    #0c0b12;
+}
+
+
+button,
+input {
+  font: inherit;
+}
+
+.navbar {
+  padding: 18px max(24px, calc((100% - 980px) / 2));
+  border-bottom: 1px solid rgb(255 255 255 / 7%);
+  background: rgb(12 11 18 / 75%);
+}
+
+.navbar-brand {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.navbar-brand::before {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 14px rgb(167 139 250 / 75%);
+  content: "";
+}
+
+.todo-app {
+  width: min(680px, calc(100% - 32px));
+  margin: 56px auto;
+  padding: 36px;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1a1824, #14131b 70%);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 38%);
+}
+
+h1 {
+  max-width: 520px;
+  margin: 0 auto;
+  color: #faf9ff;
+  font-size: clamp(1.7rem, 5vw, 2.25rem);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.todo-form {
+  display: grid;
+  gap: 12px;
+  margin: 32px 0 24px;
+}
+
+.todo-form > label,
+h2 {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.form-controls,
+.todo-item,
+.todo-text,
+.todo-actions,
+.show-finished {
+  display: flex;
+  align-items: center;
+}
+
+.form-controls {
+  gap: 10px;
+}
+
+.form-controls input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px 15px;
+  border: 1px solid #393644;
+  border-radius: 11px;
+  outline: none;
+  background: #100f16;
+  color: #f4f2ff;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.form-controls input::placeholder {
+  color: #858191;
+}
+
+.form-controls input:focus {
+  border-color: #9b7afa;
+  box-shadow: 0 0 0 3px rgb(155 122 250 / 16%);
+}
+
+button {
+  padding: 11px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #8056e8;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease, border-color 160ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #936ff0;
+}
+
+button:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  background: #393443;
+  color: #938e9e;
+  cursor: not-allowed;
+}
+
+.show-finished {
+  gap: 9px;
+  margin: 20px 0 28px;
+  color: #c4c0cf;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.todo-text input,
+.show-finished input {
+  flex: 0 0 auto;
+  accent-color: #9b7afa;
+}
+
+h2 {
+  margin: 0;
+  padding-top: 21px;
+  border-top: 1px solid rgb(255 255 255 / 8%);
+}
+
+.todo-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid rgb(255 255 255 / 7%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 3%);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.todo-item:hover {
+  border-color: rgb(167 139 250 / 35%);
+  background: rgb(255 255 255 / 5%);
+}
+
+.todo-text {
+  min-width: 0;
+  gap: 11px;
+  overflow-wrap: anywhere;
+}
+
+.completed {
+  color: #9691a2;
+  text-decoration: line-through;
+}
+
+.todo-actions {
+  flex: 0 0 auto;
+  gap: 7px;
+}
+
+.todo-actions button {
+  padding: 8px 11px;
+  border-color: #454151;
+  background: #24212e;
+  font-size: 0.85rem;
+}
+
+.todo-actions button:hover:not(:disabled) {
+  border-color: #9b7afa;
+  background: #332a49;
+}
+
+.empty-message {
+  margin: 15px 0 0;
+  color: #a5a1b0;
+}
+
+@media (max-width: 520px) {
+  .todo-app {
+    margin: 28px auto;
+    padding: 25px 20px;
+  }
+
+  .todo-item {
+    align-items: flex-start;
+  }
+
+  .todo-actions {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

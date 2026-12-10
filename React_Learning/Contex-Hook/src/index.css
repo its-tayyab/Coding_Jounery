@@ -1,0 +1,121 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.nav {
+  background-color: antiquewhite;
+  padding: 15px 40px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  /* Items ko right side par rakhne ke liye (space-between bhi use kar sakte hain) */
+  list-style: none;
+  gap: 35px;
+}
+
+.li {
+  font-size: 20px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.li:hover {
+  color: #d97706;
+  /* Warm orange-brown hover color */
+  transform: translateY(-2px);
+}
+
+/* Button ki styling */
+.nav-btn {
+  background-color: #d97706;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background-color: #b45309;
+  transform: scale(1.05);
+}
+
+.nav-btn:active {
+  transform: scale(0.98);
+}
+
+
+.con {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  /* Centers vertically on the screen */
+  margin: 0 auto;
+}
+
+.btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  /* More horizontal room for a pill shape */
+
+  /* Typography */
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+
+  /* Appearance */
+  background-color: #d97706;
+  border: 2px solid #fef3c7;
+  /* Softer warm off-white border */
+  border-radius: 9999px;
+  box-shadow: 0 4px 6px -1px rgba(217, 119, 6, 0.3),
+    0 2px 4px -2px rgba(0, 0, 0, 0.1);
+
+  /* Interaction */
+  cursor: pointer;
+  user-select: none;
+  /* Prevents text highlighting on rapid clicks */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover state */
+.btn:hover {
+  background-color: #b45309;
+  /* Darker amber on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(217, 119, 6, 0.4);
+}
+
+/* Click / Active state */
+.btn:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 2px 4px -1px rgba(217, 119, 6, 0.3);
+}
+
+/* Keyboard accessibility focus ring */
+.btn:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}

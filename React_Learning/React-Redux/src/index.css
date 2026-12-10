@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  color: #25352b;
+  background: #f2f5ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+
+  --ink: #25352b;
+  --muted: #78827a;
+  --green: #527b59;
+  --green-dark: #416749;
+  --surface: #fff;
+  --line: #edf0ec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(219, 232, 213, 0.55), transparent 36%),
+    radial-gradient(ellipse at 88% 90%, rgba(229, 235, 222, 0.65), transparent 32%),
+    #f2f5ef;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(82, 123, 89, 0.4);
+  outline-offset: 3px;
+}

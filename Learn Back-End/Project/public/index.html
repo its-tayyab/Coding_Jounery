@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Thunder Client</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            background: #121212;
+            color: #f3f4f6;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            font-size: 22px;
+            color: #38bdf8;
+        }
+
+        .request-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        select,
+        input,
+        textarea,
+        button {
+            border-radius: 6px;
+            border: 1px solid #374151;
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 10px 12px;
+            font-size: 14px;
+        }
+
+        select {
+            width: 120px;
+            font-weight: bold;
+            color: #4ade80;
+        }
+
+        input[type="text"] {
+            flex: 1;
+        }
+
+        button {
+            background: #0284c7;
+            border-color: #0284c7;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 10px 20px;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #9ca3af;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 190px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .response-box {
+            background: #18181b;
+            border: 1px solid #27272a;
+            border-radius: 8px;
+            padding: 14px;
+        }
+
+        .meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #a1a1aa;
+        }
+
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #86efac;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .request-bar {
+                flex-direction: column;
+            }
+
+            select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Mini Thunder Client</h1>
+
+        <div class="request-bar">
+            <select id="method">
+                <option value="GET">GET</option>
+                <option value="POST" selected>POST</option>
+                <option value="PUT">PUT</option>
+                <option value="PATCH">PATCH</option>
+                <option value="DELETE">DELETE</option>
+            </select>
+
+            <input type="text" id="url" value="http://localhost:5000/Sign-up"
+                placeholder="http://localhost:5000/Sign-up" />
+
+            <button id="sendBtn" onclick="sendRequest()">Send</button>
+        </div>
+
+        <div class="grid">
+            <div>
+                <label for="headers">Headers JSON</label>
+                <textarea id="headers">{
+  "Content-Type": "application/json"
+}</textarea>
+            </div>
+
+            <div>
+                <label for="body">Body JSON</label>
+                <textarea id="body">{
+  "email": "tayyab@gmail.com"
+}</textarea>
+            </div>
+        </div>
+
+        <div class="response-box">
+            <div class="meta">
+                <span id="statusText">Status: -</span>
+                <span id="timeText">Time: -</span>
+            </div>
+            <pre id="responseOutput">Response yahan nazar aayega...</pre>
+        </div>
+    </div>
+
+    <script>
+        async function sendRequest() {
+            const method = document.getElementById('method').value;
+            const url = document.getElementById('url').value.trim();
+            const rawHeaders = document.getElementById('headers').value.trim();
+            const rawBody = document.getElementById('body').value.trim();
+
+            const statusText = document.getElementById('statusText');
+            const timeText = document.getElementById('timeText');
+            const responseOutput = document.getElementById('responseOutput');
+
+            if (!url) {
+                responseOutput.textContent = 'URL likhna zaroori hai';
+                return;
+            }
+
+            let parsedHeaders = {};
+            if (rawHeaders) {
+                try {
+                    parsedHeaders = JSON.parse(rawHeaders);
+                } catch (err) {
+                    responseOutput.textContent = 'Headers JSON galat hai: ' + err.message;
+                    return;
+                }
+            }
+
+            const options = {
+                method,
+                headers: parsedHeaders
+            };
+
+            if (method !== 'GET' && method !== 'HEAD' && rawBody) {
+                try {
+                    JSON.parse(rawBody);
+                    options.body = rawBody;
+                } catch (err) {
+                    responseOutput.textContent = 'Body JSON galat hai: ' + err.message;
+                    return;
+                }
+            }
+
+            const startTime = performance.now();
+            statusText.textContent = 'Status: Sending...';
+            timeText.textContent = 'Time: -';
+            responseOutput.textContent = 'Request ja rahi hai...';
+
+            try {
+                const res = await fetch(url, options);
+                const endTime = performance.now();
+                const duration = Math.round(endTime - startTime);
+
+                statusText.textContent = `Status: ${res.status} ${res.statusText}`;
+                timeText.textContent = `Time: ${duration} ms`;
+
+                const text = await res.text();
+                try {
+                    const jsonData = JSON.parse(text);
+                    responseOutput.textContent = JSON.stringify(jsonData, null, 2);
+                } catch {
+                    responseOutput.textContent = text || 'Empty response';
+                }
+            } catch (error) {
+                const endTime = performance.now();
+                statusText.textContent = 'Status: Error';
+                timeText.textContent = `Time: ${Math.round(endTime - startTime)} ms`;
+                responseOutput.textContent = 'Request fail ho gayi: ' + error.message;
+            }
+        }
+    </script>
+</body>
+
+</html>
